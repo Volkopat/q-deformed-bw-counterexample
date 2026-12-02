@@ -1,5 +1,7 @@
 # q-deformed-bw-counterexample
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736601.svg)](https://doi.org/10.5281/zenodo.24736601)
+
 The q-deformed Böttcher–Wenzel inequality fails for traceless matrices: a short paper, a Lean 4 proof and the
 numerical study behind it.
 
@@ -91,11 +93,13 @@ Use the "Cite this repository" button, or:
   title        = {The $q$-deformed {B}{\"o}ttcher--{W}enzel inequality fails for traceless matrices},
   year         = {2026},
   howpublished = {Preprint and Lean 4 formalization},
-  url          = {https://github.com/Volkopat/q-deformed-bw-counterexample}
+  doi          = {10.5281/zenodo.24736601},
+  url          = {https://doi.org/10.5281/zenodo.24736601}
 }
 ```
 
-A DOI will be added here once the first release is archived on Zenodo.
+DOI for all versions: [10.5281/zenodo.24736601](https://doi.org/10.5281/zenodo.24736601). DOI for release v1.0.0:
+[10.5281/zenodo.24736602](https://doi.org/10.5281/zenodo.24736602).
 
 ## Authors and how the result was produced
 
