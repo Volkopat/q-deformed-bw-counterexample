@@ -1,0 +1,17 @@
+q-deformed-bw-counterexample
+Maintained by D. Patil (GitHub: Volkopat).
+
+Licensing of this repository
+----------------------------
+- QCommutatorCounterexample.lean and numerics/qbw_numeric.py: Apache License 2.0 (see LICENSE). Original to this
+  repository.
+- LeftToSolve/statement.lean and LeftToSolve/proof.lean: Apache License 2.0. They are reproduced unchanged from the
+  Left to Solve repository (https://github.com/lefttosolve2/open-math-agents, Apache License 2.0), files
+  statements/arxiv-2202.11520.lean and the accepted disproof of that statement (pull request 35899), both contributed
+  there by the GitHub account Volkopat. The statement formalizes Conjecture 1 of D. Chruscinski, G. Kimura, H. Ohno
+  and T. Singal, "Bounding the Frobenius norm of a q-deformed commutator", Linear Algebra Appl. 646 (2022) 95-106,
+  arXiv:2202.11520.
+- paper/main.tex, paper/main.pdf, numerics/results.txt and README.md: Creative Commons Attribution 4.0 International
+  (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ .
+
+The mathematical results quoted from other papers remain those of their authors; see the bibliography of the paper.

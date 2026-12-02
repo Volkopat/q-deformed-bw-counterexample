@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\qc}[2]{[#1,#2]_q}
+
+\title[The $q$-deformed B\"ottcher--Wenzel inequality]{The $q$-deformed B\"ottcher--Wenzel inequality fails for traceless matrices}
+\author{D. Patil}
+\thanks{D. Patil: ORCID \href{https://orcid.org/0009-0003-6878-1712}{0009-0003-6878-1712}.}
+\author{Gemini}
+\author{Claude}
+\thanks{Gemini (Google) and Claude (Anthropic) are AI systems. They are listed as authors at the request of the first
+author, to record that they produced the mathematics, the formalization and the exposition. An AI system cannot take
+responsibility for a paper; that responsibility rests with the first author. See the declaration at the end.}
+\date{1 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For complex $n\times n$ matrices and $q>0$, Chru\'sci\'nski, Kimura, Ohno and Singal conjectured that
+$\norm{AB-qBA}_F^2\le(1+q^2)\norm{A}_F^2\norm{B}_F^2$ whenever $A$ or $B$ is traceless, and proved this for $n=2$.
+We show that the conjecture is false for every $q\ne1$ and every $n\ge3$. For an explicit pair of $3\times3$ matrices
+depending on a parameter $s$, with $\tr A=0$, the difference of the two sides equals
+$2q\,|1-q|\,s-(2q^4+5q^2+2q+2)$; for $q=2$ and $s=15$ the entries are integers and the two sides are $6812$ and $6810$.
+We also show that the inequality can fail when both matrices are traceless: it does so in every dimension
+$n>2+q+1/q$, in particular for $n\ge5$ when $(3-\sqrt5)/2<q<(3+\sqrt5)/2$, $q\neq1$. As $n\to\infty$ the trace conditions
+lose all effect on the optimal constant. Numerically the violations are small, below $1\%$ for $n=3$ and below $2\%$
+for $n\le6$ at the values of $q$ we tried, and when both matrices are traceless we find none for $n\le 2+q+1/q$. The main results are formalized in
+Lean~4 with Mathlib. The mathematics was produced by AI systems; see the declaration at the end.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+Throughout, $\norm{\cdot}$ is the Frobenius norm on the complex $n\times n$ matrices $M_n$. B\"ottcher and Wenzel
+conjectured \cite{bw05}, and it was later proved \cite{bw08,vongjin,lu,audenaert}, that
+\[
+\norm{AB-BA}^2\le 2\,\norm{A}^2\norm{B}^2\qquad(A,B\in M_n).
+\]
+Chru\'sci\'nski, Kimura, Ohno and Singal \cite{ckos} studied the $q$-deformed commutator
+\[
+\qc AB=AB-qBA,\qquad q\in\R,
+\]
+and, for $q>0$, the inequality
+\begin{equation}\label{eq:qbw}
+\norm{\qc AB}^2\le(1+q^2)\,\norm{A}^2\norm{B}^2,
+\end{equation}
+which reduces to the B\"ottcher--Wenzel inequality at $q=1$. They proved \eqref{eq:qbw}, with a sharp constant, when
+$A$ or $B$ is normal, and showed by a $2\times2$ example that it fails for general matrices whenever $q\ne1$. Since the
+ordinary commutator does not see the traces of $A$ and $B$, they proposed:
+
+\begin{conjecture}[{\cite[Conjecture~1]{ckos}}]\label{conj}
+For any $q>0$, if $A$ or $B$ is traceless, the inequality \eqref{eq:qbw} holds and is sharp.
+\end{conjecture}
+
+They proved the conjecture for $n=2$, and for traceless $A$ of rank one, and reported that numerical maximization for
+$n\le10$ agrees with it.
+
+\begin{theorem}\label{thm:one}
+Let $q>0$ and $s,b\in\R$, and put
+\[
+A_s=\begin{pmatrix}0&s&0\\0&-1&0\\0&0&1\end{pmatrix},\qquad
+B_b=\begin{pmatrix}-q&0&0\\b&1&0\\0&0&0\end{pmatrix}.
+\]
+Then $\tr A_s=0$ and
+\begin{equation}\label{eq:excess1}
+\norm{\qc{A_s}{B_b}}^2-(1+q^2)\norm{A_s}^2\norm{B_b}^2
+=2q(1-q)\,b\,s-(1+2q^2)\,b^2-\bigl(2(1+q^2)^2-(1-q)^2\bigr).
+\end{equation}
+In particular, if $q\ne1$, $b=\operatorname{sgn}(1-q)$ and
+\[
+s>s_0(q):=\frac{2q^4+5q^2+2q+2}{2q\,|1-q|},
+\]
+then the right-hand side equals $2q\,|1-q|\,(s-s_0(q))>0$, so \eqref{eq:qbw} fails. Hence
+Conjecture~\ref{conj} is false for every $q>0$ with $q\ne1$ and every $n\ge3$.
+\end{theorem}
+
+For $n>3$ one pads $A_s$ and $B_b$ with zero rows and columns; this changes neither the traces nor any of the norms.
+
+\begin{example}\label{ex:two}
+For $q=2$ we have $s_0=29/2$. Taking $s=15$ and $b=-1$,
+\[
+A=\begin{pmatrix}0&15&0\\0&-1&0\\0&0&1\end{pmatrix},\quad
+B=\begin{pmatrix}-2&0&0\\-1&1&0\\0&0&0\end{pmatrix},\quad
+AB-2BA=\begin{pmatrix}-15&75&0\\1&31&0\\0&0&0\end{pmatrix},
+\]
+so $\norm{AB-2BA}^2=6812$, while $(1+2^2)\norm{A}^2\norm{B}^2=5\cdot227\cdot6=6810$.
+\end{example}
+
+One may ask whether the conjecture survives if both matrices are required to be traceless. For $n=2$ this case is
+elementary \cite[Remark~1]{ckos}. In general it does not survive.
+
+\begin{theorem}\label{thm:two}
+Let $q>0$, $q\ne1$, let $m\ge1$ be an integer and $t\ge0$. In $M_{m+2}$ put
+\[
+A=\begin{pmatrix}q&\sqrt t\\0&-1\end{pmatrix}\oplus\Bigl(-\frac{q-1}{m}\Bigr)I_m,\qquad
+B=\begin{pmatrix}q&0\\-\sqrt t&-1\end{pmatrix}\oplus\Bigl(-\frac{q-1}{m}\Bigr)I_m .
+\]
+Then $\tr A=\tr B=0$ and
+\begin{equation}\label{eq:excess2}
+\norm{\qc AB}^2-(1+q^2)\norm{A}^2\norm{B}^2=\frac{2(q-1)^2\,(mq-q^2-1)}{m}\;t-K(q,m),
+\end{equation}
+where
+\[
+K(q,m)=(1+q^2)\Bigl(1+q^2+\frac{(q-1)^2}{m}\Bigr)^{2}-(q-1)^2(1+q^4)-\frac{(q-1)^6}{m^3}.
+\]
+Consequently, if $m>q+1/q$, then \eqref{eq:qbw} fails for these traceless $A$ and $B$ as soon as
+$t>mK(q,m)/\bigl(2(q-1)^2(mq-q^2-1)\bigr)$. In particular \eqref{eq:qbw} fails for some pair of traceless matrices in
+every dimension $n>2+q+1/q$, and for every $n\ge5$ when $(3-\sqrt5)/2<q<(3+\sqrt5)/2$, $q\ne1$.
+\end{theorem}
+
+\begin{example}\label{ex:five}
+For $q=2$, $m=3$ and $t=196$, after multiplying both matrices by $3$,
+\[
+A=\begin{pmatrix}6&42\\0&-3\end{pmatrix}\oplus(-I_3),\qquad
+B=\begin{pmatrix}6&0\\-42&-3\end{pmatrix}\oplus(-I_3)
+\]
+are traceless $5\times5$ integer matrices with $\norm{AB-2BA}^2=16\,417\,164$ and
+$5\,\norm{A}^2\norm{B}^2=16\,416\,720$.
+\end{example}
+
+The matrices in Theorem~\ref{thm:two} are the $2\times2$ example of \cite{ckos} for general matrices, padded by a
+scalar block that cancels the trace. The same padding shows that trace conditions do not matter in high dimension. Write
+\[
+\rho_q(A,B)=\frac{\norm{\qc AB}^2}{(1+q^2)\,\norm{A}^2\norm{B}^2}\qquad(A,B\ne0),
+\]
+and let $r(q)$ be the supremum of $\rho_q$ over all pairs of nonzero square matrices of all sizes, $r_1(n,q)$ its
+supremum over $A,B\in M_n$ with $\tr A=0$, and $r_2(n,q)$ its supremum over $A,B\in M_n$ with $\tr A=\tr B=0$.
+Conjecture~\ref{conj} states that $r_1(n,q)=1$ for all $n\ge2$.
+
+\begin{proposition}\label{prop:limit}
+For every $q>0$, $r_2(n,q)\le r_1(n,q)\le r(q)$, both $r_1$ and $r_2$ are nondecreasing in $n$, and
+\[
+\lim_{n\to\infty}r_2(n,q)=\lim_{n\to\infty}r_1(n,q)=r(q).
+\]
+Moreover $r(q)>1$ for $q\ne1$.
+\end{proposition}
+
+Numerical values of these quantities are given in Section~\ref{sec:numerics}. They suggest the following.
+
+\begin{question}\label{q:both}
+Let $q>0$ and $A,B\in M_n$ with $\tr A=\tr B=0$. Does \eqref{eq:qbw} hold whenever $n\le2+q+1/q$? In particular, does
+it hold for $n=3$ and $n=4$ for every $q>0$?
+\end{question}
+
+By Theorem~\ref{thm:two} the range $n\le2+q+1/q$ cannot be enlarged.
+
+\begin{remark}[Symmetries]\label{rem:sym}
+Since $\qc AB=-q\,[B,A]_{1/q}$ and $(\qc AB)^{T}=-q\,[A^{T},B^{T}]_{1/q}$, we have
+$\rho_q(A,B)=\rho_{1/q}(B,A)=\rho_{1/q}(A^{T},B^{T})$. Hence the hypothesis ``$A$ or $B$ is traceless'' may be replaced
+by $\tr A=0$, and $r$, $r_1$, $r_2$ are invariant under $q\mapsto1/q$.
+\end{remark}
+
+\begin{remark}[Why the violation was not seen]
+The excess in \eqref{eq:excess1} is small compared with the two sides: in Example~\ref{ex:two} it is $2$ out of $6810$.
+Numerically $r_1(3,q)\le1.008$ for the values of $q$ we tried (Table~\ref{tab:num}), which is invisible on a plot of
+the maximum against the curve $1+q^2$, such as Figure~2 of \cite{ckos}. For general matrices the excess is larger
+and was noticed in \cite{ckos} with the help of a magnified plot.
+\end{remark}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Clearly $\tr A_s=0$. A direct computation gives
+\[
+A_sB_b=\begin{pmatrix}bs&s&0\\-b&-1&0\\0&0&0\end{pmatrix},\qquad
+B_bA_s=\begin{pmatrix}0&-qs&0\\0&bs-1&0\\0&0&0\end{pmatrix},
+\]
+hence
+\[
+\qc{A_s}{B_b}=\begin{pmatrix}bs&(1+q^2)s&0\\-b&-(1-q)-qbs&0\\0&0&0\end{pmatrix}
+\]
+and
+\[
+\norm{\qc{A_s}{B_b}}^2=(1+q^2)(1+q^2+b^2)\,s^2+2q(1-q)\,bs+b^2+(1-q)^2 .
+\]
+On the other hand $\norm{A_s}^2=s^2+2$ and $\norm{B_b}^2=1+q^2+b^2$, so
+$(1+q^2)\norm{A_s}^2\norm{B_b}^2=(1+q^2)(1+q^2+b^2)(s^2+2)$. The terms in $s^2$ cancel, and
+\[
+b^2+(1-q)^2-2(1+q^2)(1+q^2+b^2)=-(1+2q^2)b^2-\bigl(2(1+q^2)^2-(1-q)^2\bigr),
+\]
+which is \eqref{eq:excess1}. For $b=\operatorname{sgn}(1-q)$ we have $b^2=1$ and $(1-q)b=|1-q|$, and
+$(1+2q^2)+2(1+q^2)^2-(1-q)^2=2q^4+5q^2+2q+2$, so the right-hand side of \eqref{eq:excess1} is
+$2q|1-q|s-(2q^4+5q^2+2q+2)$.
+\end{proof}
+
+\begin{remark}
+The $(3,3)$ entry of $A_s$ is what makes room for the counterexample: it cancels the trace of the block
+$\bigl(\begin{smallmatrix}0&s\\0&-1\end{smallmatrix}\bigr)$ at a cost that does not grow with $s$, while the term
+$2q(1-q)bs$ does. A traceless $2\times2$ matrix has no such room, in agreement with the proof of the case $n=2$ in
+\cite{ckos}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $A_0$ and $B_0$ be the two $2\times2$ blocks and $d=-(q-1)/m$. Then $\tr A_0=\tr B_0=q-1$, so
+$\tr A=\tr B=q-1+md=0$. As in \cite{ckos},
+\[
+\qc{A_0}{B_0}=\begin{pmatrix}q^2(1-q)-t&-(1+q^2)\sqrt t\\(1+q^2)\sqrt t&qt+1-q\end{pmatrix},
+\]
+\[
+\norm{\qc{A_0}{B_0}}^2=(1+q^2)\,t^2+\bigl(2(1+q^2)^2+2q(1-q)^2\bigr)\,t+(1-q)^2(1+q^4),
+\]
+and $\norm{A_0}^2=\norm{B_0}^2=t+1+q^2$. The scalar blocks contribute $\qc{dI_m}{dI_m}=(1-q)d^2I_m$, of squared norm
+$m(1-q)^2d^4=(q-1)^6/m^3$, and $md^2=(q-1)^2/m$ to each of $\norm A^2$ and $\norm B^2$. Therefore
+\[
+\norm{\qc AB}^2-(1+q^2)\norm A^2\norm B^2
+=\norm{\qc{A_0}{B_0}}^2+\frac{(q-1)^6}{m^3}-(1+q^2)\Bigl(t+1+q^2+\frac{(q-1)^2}{m}\Bigr)^{2}.
+\]
+The terms in $t^2$ cancel. The coefficient of $t$ is
+\[
+2(1+q^2)^2+2q(1-q)^2-2(1+q^2)\Bigl(1+q^2+\frac{(q-1)^2}{m}\Bigr)=\frac{2(q-1)^2(mq-q^2-1)}{m},
+\]
+and the constant term is $-K(q,m)$. This proves \eqref{eq:excess2}. The coefficient of $t$ is positive exactly when
+$m>q+1/q$. Since $q+1/q>2$ for $q\ne1$, this requires $m\ge3$, and $m=3$ suffices exactly when $q^2-3q+1<0$.
+For larger dimensions one pads with zeros.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:limit}]
+The inequalities are clear, and padding with zero rows and columns shows that $r_1$ and $r_2$ are nondecreasing in
+$n$. Let $A,B\in M_k$ be nonzero and $m\ge1$, and put $A'=A\oplus(-\tr A/m)I_m$ and $B'=B\oplus(-\tr B/m)I_m$ in
+$M_{k+m}$. Then $\tr A'=\tr B'=0$, $\norm{\qc{A'}{B'}}^2\ge\norm{\qc AB}^2$, $\norm{A'}^2=\norm A^2+|\tr A|^2/m$ and
+$\norm{B'}^2=\norm B^2+|\tr B|^2/m$. Hence $\liminf_{m\to\infty}\rho_q(A',B')\ge\rho_q(A,B)$, which gives
+$\lim_n r_2(n,q)\ge r(q)$. Finally $r(q)>1$ for $q\ne1$ by the $2\times2$ example of \cite{ckos}.
+\end{proof}
+
+\section{Numerical values}\label{sec:numerics}
+
+For fixed $A$ the map $B\mapsto\qc AB$ is linear, so
+$\sup_B\rho_q(A,B)=\sigma_{\max}(A\otimes I-q\,I\otimes A^{T})^2/\bigl((1+q^2)\norm A^2\bigr)$, and when $B$ is
+required to be traceless one restricts the map to the traceless subspace. We maximized this quantity over complex $A$
+with a quasi-Newton method from random starting points (40 starts for $n\le3$, 24 for $n=4$, 12 for $n=5,6$). The
+results in Table~\ref{tab:num} are therefore lower bounds for $r$, $r_1$ and $r_2$; they are not rigorous upper
+bounds. By Remark~\ref{rem:sym} the values at $q$ and $1/q$ coincide, and the computed values at $q=1/4,1/2,4/5$ agree
+with those at $q=4,2,5/4$ to the digits shown.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+condition & $n$ & $q=5/4$ & $q=2$ & $q=3$ & $q=4$\\
+\midrule
+none & $2$ to $6$ & $1.00391$ & $1.02429$ & $1.03404$ & $1.03412$\\
+\midrule
+$\tr A=0$ & $2$ & $1.00000$ & $1.00000$ & $1.00000$ & $1.00000$\\
+ & $3$ & $1.00106$ & $1.00600$ & $1.00709$ & $1.00601$\\
+ & $4$ & $1.00167$ & $1.00961$ & $1.01171$ & $1.01020$\\
+ & $5$ & $1.00206$ & $1.01202$ & $1.01497$ & $1.01330$\\
+ & $6$ & $1.00234$ & $1.01375$ & $1.01739$ & $1.01567$\\
+\midrule
+$\tr A=\tr B=0$ & $2,3,4$ & $1.00000$ & $1.00000$ & $1.00000$ & $1.00000$\\
+ & $5$ & $1.00031$ & $1.00056$ & $1.00000$ & $1.00000$\\
+ & $6$ & $1.00075$ & $1.00286$ & $1.00084$ & $1.00000$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Largest value found of $\rho_q(A,B)$. Conjecture~\ref{conj} asserts that the rows with $\tr A=0$ equal $1$.}
+\label{tab:num}
+\end{table}
+
+Three things can be read off. First, with $\tr A=0$ the maximum exceeds $1$ for every $n\ge3$, as
+Theorem~\ref{thm:one} requires, by $0.1\%$ to $1.8\%$; the family of Theorem~\ref{thm:one} is far from optimal (in
+Example~\ref{ex:two} the ratio is $1.0003$). Second, these values increase with $n$ towards the unconstrained value, in
+line with Proposition~\ref{prop:limit}. Third, when both matrices are traceless a value above $1$ was found exactly in
+the cases $n>2+q+1/q$ covered by Theorem~\ref{thm:two}, namely $n=5$ for $q<(3+\sqrt5)/2\approx2.62$ and $n=6$ for
+$q<2+\sqrt3\approx3.73$, and in no other case. This is the evidence behind Question~\ref{q:both}.
+
+\section{Formal verification}
+
+\begin{sloppypar}
+The repository \url{https://github.com/Volkopat/q-deformed-bw-counterexample} contains the Lean~4 file
+\texttt{QCommutatorCounterexample.lean}. It was checked with Mathlib and depends only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It proves:
+the identity \eqref{eq:excess1} for all real $q,s,b$; the statement that for every $q>0$, $q\ne1$ there are complex
+$3\times3$ matrices $A,B$ with $\tr A=0$ violating \eqref{eq:qbw}; the negation of Conjecture~\ref{conj} stated for all
+sizes; and Example~\ref{ex:five}. Theorem~\ref{thm:two} for general $q$ and $m$, Proposition~\ref{prop:limit} and the
+numerical values are not formalized.
+\end{sloppypar}
+
+The first counterexample to Conjecture~\ref{conj} that we know of was a pair of $3\times3$ integer matrices at $q=2$,
+\[
+A=\begin{pmatrix}0&-3&1\\0&-1&0\\3&-10&1\end{pmatrix},\qquad
+B=\begin{pmatrix}0&1&-1\\4&-2&10\\2&1&7\end{pmatrix},
+\]
+for which $\norm{AB-2BA}^2=106\,482$ and $5\norm A^2\norm B^2=106\,480$. It was found by an AI agent and checked in
+Lean on the Left to Solve project, where it was accepted on 28 November 2026 as the problem with identifier
+\texttt{arxiv-2202.11520}. That Lean file is reproduced in the repository. The present note grew out of an analysis
+of that example.
+
+\section*{AI declaration}
+
+\begin{sloppypar}
+The first counterexample quoted above and its Lean proof were produced by Gemini (Google), run through the
+Antigravity agent and operated by the first author. The rest is the work of Claude (Anthropic; model Claude
+Fable~5.2): reading \cite{ckos} and its sequels \cite{ckos2,mkoc}, the families of Theorems~\ref{thm:one}
+and~\ref{thm:two}, Proposition~\ref{prop:limit}, the numerical study, the new Lean file and its checking, and this
+text. The first author posed the task, operated both systems and directed the work.
+\end{sloppypar}
+
+The two AI systems are listed as authors because the mathematics and the text are theirs, and the first author does
+not wish to claim credit for them. They cannot answer for the paper: the first author is responsible for its contents
+and is the person to contact. Apart from the machine-checked statements listed above, no human mathematician has yet
+refereed the argument. Our search for earlier counterexamples was limited to \cite{ckos,ckos2,mkoc} and a web search;
+we would be grateful to be told of earlier sources.
+
+\begin{thebibliography}{9}
+
+\bibitem{audenaert} K.~M.~R.~Audenaert, \emph{Variance bounds, with an application to norm bounds for commutators},
+Linear Algebra Appl. \textbf{432} (2010), 1126--1143.
+
+\bibitem{bw05} A.~B\"ottcher and D.~Wenzel, \emph{How big can the commutator of two matrices be and how big is it
+typically?}, Linear Algebra Appl. \textbf{403} (2005), 216--228.
+
+\bibitem{bw08} A.~B\"ottcher and D.~Wenzel, \emph{The Frobenius norm and the commutator}, Linear Algebra Appl.
+\textbf{429} (2008), 1864--1885.
+
+\bibitem{ckos} D.~Chru\'sci\'nski, G.~Kimura, H.~Ohno and T.~Singal, \emph{Bounding the Frobenius norm of a
+$q$-deformed commutator}, Linear Algebra Appl. \textbf{646} (2022), 95--106; arXiv:2202.11520.
+
+\bibitem{ckos2} D.~Chru\'sci\'nski, G.~Kimura, H.~Ohno and T.~Singal, \emph{One-parameter generalization of the
+B\"ottcher--Wenzel inequality and its application to open quantum dynamics}, Linear Algebra Appl. \textbf{656}
+(2023), 158--166; arXiv:2208.10005.
+
+\bibitem{lu} Z.~Lu, \emph{Normal scalar curvature conjecture and its applications}, J. Funct. Anal. \textbf{261}
+(2011), 1284--1308.
+
+\bibitem{mkoc} A.~Mayumi, G.~Kimura, H.~Ohno and D.~Chru\'sci\'nski, \emph{B\"ottcher--Wenzel inequality for weighted
+Frobenius norms and its application to quantum physics}, arXiv:2403.04199, 2024.
+
+\bibitem{vongjin} S.~W.~Vong and X.~Q.~Jin, \emph{Proof of B\"ottcher and Wenzel's conjecture}, Oper. Matrices
+\textbf{2} (2008), 435--442.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite the preprint in this repository."
+title: "The q-deformed Boettcher-Wenzel inequality fails for traceless matrices: preprint and Lean 4 formalization"
+abstract: "For complex n x n matrices and q > 0, Chruscinski, Kimura, Ohno and Singal conjectured that ||AB - qBA||_F^2 <= (1 + q^2) ||A||_F^2 ||B||_F^2 whenever A or B is traceless, and proved it for n = 2. The conjecture is false for every q != 1 and every n >= 3: for an explicit pair of 3 x 3 matrices with tr A = 0 the difference of the two sides equals 2q|1-q|s - (2q^4 + 5q^2 + 2q + 2). The inequality can also fail when both matrices are traceless, in every dimension n > 2 + q + 1/q. The main results are formalized in Lean 4 with Mathlib. The first counterexample was produced by Gemini (Google) and the general families, the numerical study, the Lean file and the exposition by Claude (Anthropic), two AI systems operated by the first author, who is responsible for the contents."
+authors:
+  - family-names: Patil
+    given-names: D.
+    orcid: "https://orcid.org/0009-0003-6878-1712"
+    alias: Volkopat
+  - name: "Gemini (AI system, Google)"
+  - name: "Claude (AI system, Anthropic)"
+type: software
+version: "1.0.0"
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/Volkopat/q-deformed-bw-counterexample"
+url: "https://github.com/Volkopat/q-deformed-bw-counterexample"
+keywords:
+  - Boettcher-Wenzel inequality
+  - q-deformed commutator
+  - Frobenius norm
+  - matrix inequalities
+  - counterexample
+  - Lean 4
+  - Mathlib
+  - formal proof
+preferred-citation:
+  type: unpublished
+  title: "The q-deformed Boettcher-Wenzel inequality fails for traceless matrices"
+  authors:
+    - family-names: Patil
+      given-names: D.
+      orcid: "https://orcid.org/0009-0003-6878-1712"
+    - name: "Gemini (AI system, Google)"
+    - name: "Claude (AI system, Anthropic)"
+  year: 2026
+  month: 12
+  url: "https://github.com/Volkopat/q-deformed-bw-counterexample"
+  notes: "Preprint, with a Lean 4 formalization."

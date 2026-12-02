@@ -1,0 +1,50 @@
+{
+  "title": "The q-deformed Böttcher-Wenzel inequality fails for traceless matrices (preprint and Lean 4 formalization)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For complex n&times;n matrices and q &gt; 0, Chru&#347;ci&#324;ski, Kimura, Ohno and Singal (Linear Algebra Appl. 646 (2022) 95&ndash;106, arXiv:2202.11520) conjectured that &#8214;AB &minus; qBA&#8214;<sup>2</sup> &le; (1 + q<sup>2</sup>) &#8214;A&#8214;<sup>2</sup> &#8214;B&#8214;<sup>2</sup> in the Frobenius norm whenever A or B is traceless, and proved it for n = 2. This record shows that the conjecture is false for every q &ne; 1 and every n &ge; 3: for an explicit pair of 3&times;3 matrices with tr A = 0, depending on a parameter s, the difference of the two sides equals 2q|1 &minus; q|s &minus; (2q<sup>4</sup> + 5q<sup>2</sup> + 2q + 2). For q = 2 and s = 15 the entries are integers and the two sides are 6812 and 6810. The inequality can also fail when both matrices are traceless, in every dimension n &gt; 2 + q + 1/q, and the trace conditions lose all effect on the optimal constant as n grows.</p><p>The record contains the preprint (PDF and LaTeX), a Lean 4 file checked with Mathlib that proves the main statements, the first counterexample as accepted on the Left to Solve project, and the script and output of the numerical study. Numerical values are lower bounds from a local optimizer, not rigorous.</p><p>Gemini (Google) and Claude (Anthropic) are AI systems. They are listed as authors at the request of the first author, to record that Gemini produced the first counterexample and Claude the general families, the numerical study, the Lean file and the exposition. The first author operated both systems and is responsible for the contents. Apart from the machine-checked statements, the argument has not been refereed by a human mathematician, and novelty has not been confirmed by a specialist.</p>",
+  "creators": [
+    {
+      "name": "Patil, D.",
+      "orcid": "0009-0003-6878-1712"
+    },
+    {
+      "name": "Gemini",
+      "affiliation": "AI system, Google"
+    },
+    {
+      "name": "Claude",
+      "affiliation": "AI system, Anthropic"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "The Lean files and the script are under the Apache License 2.0; the paper, the numerical results and the README are under CC BY 4.0. See NOTICE.",
+  "keywords": [
+    "Böttcher-Wenzel inequality",
+    "q-deformed commutator",
+    "Frobenius norm",
+    "matrix inequalities",
+    "counterexample",
+    "Lean 4",
+    "Mathlib",
+    "formal proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2202.11520",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2208.10005",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2403.04199",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
